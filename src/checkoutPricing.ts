@@ -50,7 +50,7 @@ export function calculateDiscountCents(
       totalDiscount += coupon.amountOffCents;
     }
   }
-  return Math.min(subtotalCents, totalDiscount);
+  return totalDiscount;
 }
 
 export function calculateCheckout(
