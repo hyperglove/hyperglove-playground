@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   calculateCheckout,
   calculateCheckoutTotal,
+  calculateAnnualBillingCents,
   calculateSubtotalCents,
 } from "../src/checkoutPricing.js";
 
@@ -55,5 +56,14 @@ describe("checkoutPricing", () => {
     expect(() =>
       calculateSubtotalCents([{ sku: "bad-item", unitPriceCents: -100, quantity: 1 }])
     ).toThrow(RangeError);
+  });
+
+  it("applies default 20% annual billing discount", () => {
+    // 10000 cents/mo * 12 = 120000 cents -> 20% off = 96000 cents
+    expect(calculateAnnualBillingCents(10000)).toBe(96000);
+  });
+
+  it("rejects out-of-range annual discount percentage", () => {
+    expect(() => calculateAnnualBillingCents(7900, 120)).toThrow(RangeError);
   });
 });

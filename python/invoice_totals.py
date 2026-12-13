@@ -54,3 +54,23 @@ def compute_invoice_totals(
         tax_cents=tax_cents,
         amount_due_cents=amount_due,
     )
+
+
+def compute_annual_subtotal_cents(
+    monthly_amount_cents: int,
+    *,
+    annual_discount_percent: Decimal | float | int = 20,
+) -> int:
+    """Compute 12-month subtotal after applying an annual billing discount."""
+    if monthly_amount_cents < 0:
+        raise ValueError("monthly_amount_cents must be non-negative")
+    rate = Decimal(str(annual_discount_percent))
+    if rate < Decimal("0") or rate > Decimal("100"):
+        raise ValueError("annual_discount_percent must be between 0 and 100")
+    full_year = monthly_amount_cents * 12
+    discount = int(
+        ((Decimal(full_year) * rate) / Decimal("100")).quantize(
+            Decimal("1"), rounding=ROUND_HALF_UP
+        )
+    )
+    return full_year - discount
