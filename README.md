@@ -38,7 +38,7 @@ The Hyperglove GitHub App (`App ID 6116797`) is installed on this repository wit
 | **Members (organization)** | Read-only | Verify organization membership during workspace setup |
 | **Email addresses (account)** | Read-only | Verify account identity during GitHub OAuth sign-in |
 
-Full security details, architecture, and verification evidence are published at [hyperglove.ai/en/trust/](https://hyperglove.ai/en/trust/).
+Full security details, architecture, and verification evidence are published at [hyperglove.ai/en/trust/](https://hyperglove.ai/en/trust/) (see also [SECURITY.md](./SECURITY.md)).
 
 ## Run Locally
 
