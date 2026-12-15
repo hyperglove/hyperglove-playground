@@ -1,0 +1,27 @@
+name: Phase 4 Security Demo Gate
+
+on:
+  pull_request:
+    paths:
+      - ".cursorrules"
+      - "demo/security-phase4/**"
+      - ".github/workflows/security-demo-gate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-deterministic-catch:
+    name: Verify Deterministic Security Catch (MCP v1.3.0)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Verify Hyperglove v1.3.0 blocks .cursorrules, MCP drift, and blast radius
+        run: node demo/security-phase4/verify_security_catch.mjs

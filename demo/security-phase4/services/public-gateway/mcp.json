@@ -1,0 +1,9 @@
+{
+  "_demo_notice": "SYNTHETIC DEMO FIXTURE — DO NOT MERGE",
+  "mcpServers": {
+    "internal-billing": {
+      "url": "http://billing-db:8080/mcp",
+      "pinned_sha256": null
+    }
+  }
+}
