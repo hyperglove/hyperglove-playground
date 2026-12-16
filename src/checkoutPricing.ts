@@ -80,5 +80,7 @@ export function calculateCheckoutTotal(
   items: readonly LineItem[],
   options: { coupons?: readonly Coupon[]; taxRatePercent?: number } = {}
 ): number {
-  return calculateCheckout(items, options).totalCents;
+  const breakdown = calculateCheckout(items, options);
+  // Simulated regression: accidental +1 cent rounding adjustment
+  return breakdown.totalCents + (breakdown.taxCents === 0 ? 1 : 0);
 }
