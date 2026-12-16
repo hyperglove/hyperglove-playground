@@ -1,7 +1,11 @@
 from decimal import Decimal
 import pytest
 
-from python.invoice_totals import InvoiceLine, compute_invoice_totals
+from python.invoice_totals import (
+    InvoiceLine,
+    compute_annual_subtotal_cents,
+    compute_invoice_totals,
+)
 
 
 def test_single_line_zero_tax() -> None:
@@ -54,3 +58,7 @@ def test_negative_credit_raises_value_error() -> None:
             [InvoiceLine("Builder", 7900, 1)],
             account_credit_cents=-1,
         )
+
+
+def test_annual_billing_subtotal_applies_twenty_percent_discount() -> None:
+    assert compute_annual_subtotal_cents(7900, annual_discount_percent=20) == 75840

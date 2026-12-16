@@ -82,3 +82,18 @@ export function calculateCheckoutTotal(
 ): number {
   return calculateCheckout(items, options).totalCents;
 }
+
+export function calculateAnnualBillingCents(
+  monthlyPriceCents: number,
+  annualDiscountPercent = 20
+): number {
+  if (!Number.isInteger(monthlyPriceCents) || monthlyPriceCents < 0) {
+    throw new RangeError("monthlyPriceCents must be a non-negative integer");
+  }
+  if (annualDiscountPercent < 0 || annualDiscountPercent > 100) {
+    throw new RangeError("annualDiscountPercent must be between 0 and 100");
+  }
+  const fullYearCents = monthlyPriceCents * 12;
+  const discountCents = Math.round((fullYearCents * annualDiscountPercent) / 100);
+  return fullYearCents - discountCents;
+}
